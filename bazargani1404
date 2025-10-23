@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>این هم لینک های مورد نیاز دانشگاه</title>
+<style>
+body {
+  font-family: sans-serif;
+  direction: rtl;
+  background: linear-gradient(180deg,#0f1724,#111827);
+  color: #f3f4f6;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #60a5fa;
+}
+.container {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255,255,255,0.04);
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.link:hover {
+  background: rgba(96,165,250,0.15);
+}
+.link-title {
+  font-weight: bold;
+  color: #fff;
+}
+.link-url {
+  color: #93c5fd;
+  font-size: 0.9rem;
+  direction: ltr;
+  word-break: break-all;
+}
+#msg {
+  text-align: center;
+  color: #10b981;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  margin-top: 10px;
+}
+.qr {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+#qrcode {
+  background: white;
+  padding: 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<h1>این هم لینک های مورد نیاز دانشگاه</h1>
+<div class="container" id="linksContainer">
+
+  <div class="link" data-link="https://t.me/+YO6CUt5s8CEwOWVk">
+    <div class="link-title">گروه بازرگانی ۱۴۰۴</div>
+    <div class="link-url">https://t.me/+YO6CUt5s8CEwOWVk</div>
+  </div>
+
+  <div class="link" data-link="https://t.me/bazargani_atu">
+    <div class="link-title">کانال انجمن علمی مدیریت بازرگانی</div>
+    <div class="link-url">https://t.me/bazargani_atu</div>
+  </div>
+
+  <div class="link" data-link="https://t.me/edu_atu">
+    <div class="link-title">اخبار آموزشی دانشگاه علامه طباطبایی</div>
+    <div class="link-url">https://t.me/edu_atu</div>
+  </div>
+
+  <div class="link" data-link="https://t.me/stu_atu_ac_ir">
+    <div class="link-title">کانال معاونت دانشگاه علامه طباطبائی</div>
+    <div class="link-url">https://t.me/stu_atu_ac_ir</div>
+  </div>
+
+  <div class="link" data-link="https://t.me/farhangatu">
+    <div class="link-title">کانال معاونت فرهنگی و اجتماعی دانشگاه علامه طباطبائی</div>
+    <div class="link-url">https://t.me/farhangatu</div>
+  </div>
+
+</div>
+
+<div id="msg"></div>
+
+<div class="qr">
+  <div id="qrcode"></div>
+  <div style="color:#9ca3af; font-size:0.85rem; margin-top:6px;">QR بالا را اسکن کنید تا همین صفحه باز شود</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs2@0.0.2/qrcode.min.js"></script>
+<script>
+// کپی لینک با کلیک
+document.querySelectorAll('.link').forEach(el=>{
+  el.addEventListener('click', async ()=>{
+    const link = el.dataset.link;
+    try {
+      await navigator.clipboard.writeText(link);
+      showMsg('کپی شد ✅');
+    } catch(e){
+      showMsg('کپی نشد ❌');
+    }
+  });
+});
+
+function showMsg(txt){
+  const m=document.getElementById('msg');
+  m.textContent=txt;
+  setTimeout(()=>{m.textContent='';},1500);
+}
+
+// تولید QR از آدرس صفحه
+new QRCode(document.getElementById("qrcode"), {
+  text: window.location.href,
+  width: 180,
+  height: 180,
+  colorDark: "#000000",
+  colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.H
+});
+</script>
+</body>
+</html>
